@@ -1,5 +1,7 @@
 Welcome to the Ceph-Install wiki!
 
+(This is before setup block storage or CephFS, or Storage Object)
+
 Setup Three Node Ceph Storage Cluster on Ubuntu 18.04
 
 Ceph Storage Cluster setup requires at least one Ceph Monitor, Ceph Manager, and Ceph OSD (Object Storage Daemon) and may be Ceph Metadata Server for providing Ceph File System Storage.
