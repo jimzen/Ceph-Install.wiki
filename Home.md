@@ -324,6 +324,13 @@ cephadmin@ceph-osd01:~$ sudo ceph -s
 We can add more ceph mgr as:
 ceph-deploy mgr create ceph-osd02
 
+# Deploy Ceph Dashboard
+Within a running Ceph cluster, the Ceph Dashboard is enabled with running the following in the ceph mgr node (Ceph-OSD01 in the example):
+$ ceph mgr module enable dashboard
+
+http://localhost:7000 will see all the bashboard
+
+
 Uninstalling the Ceph Packages
 If for some reasons, you want to restart Ceph deployment, remove the Ceph packages, delete the Ceph configuration data on all the nodes by executing the commands below on the Ceph Admin node.
 
