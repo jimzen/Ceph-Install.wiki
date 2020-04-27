@@ -171,7 +171,7 @@ ceph-deploy new ceph-osd01
 [ceph_deploy.new][DEBUG ] Writing monitor keyring to ceph.mon.keyring...
 [ceph_deploy.new][DEBUG ] Writing initial config to ceph.conf
 
-Install Ceph Packages on Ceph Nodes
+#Install Ceph Packages on Ceph Nodes
 
 Next, install Ceph packages on all the nodes by executing the ceph-deploy install command on the Ceph Admin node as shown below.
 
@@ -230,12 +230,12 @@ Note that our Ceph Manager resides on Ceph node 01, osd01.
 
 ceph-deploy mgr create ceph-osd01
 
-Attach Logical Storage Volumes to Ceph OSD Nodes
+# Attach Logical Storage Volumes to Ceph OSD Nodes
 
-# prepare Object Storage Daemon
+prepare Object Storage Daemon
 cephadmin@admin:~/ceph$ ceph-deploy osd prepare ceph-osd01:/var/lib/ceph/osd ceph-osd02:/var/lib/ceph/osd ceph-osd03:/var/lib/ceph/osd
 
-# activate Object Storage Daemon
+activate Object Storage Daemon
 cephadmin@admin:~/ceph$ ceph-deploy osd activate ceph-osd01:/var/lib/ceph/osd ceph-osd02:/var/lib/ceph/osd ceph-osd03:/var/lib/ceph/osd
 
 ( this doesnt work for the Luminous release
@@ -261,7 +261,8 @@ ceph-deploy osd create --data vg01/lv01 ceph-osd03
 )
 
 The Ceph Nodes are now ready for OSD use.
-Check Ceph Cluster Health
+
+#Check Ceph Cluster Health
 
 To verify the health status of the ceph cluster, simply execute the command ceph health on each OSD node.
 
