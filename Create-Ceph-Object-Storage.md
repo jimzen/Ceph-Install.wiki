@@ -29,7 +29,15 @@ ssh-copy-id cephadmin@....
 Enter password at each prompt to copy generated SSH keys for password-less authentication from Ceph admin to the Ceph nodes.
 
 #Deploy Ceph RGW
-ceph-deploy install rgwceph-VirtuaBox
+(on Admin server)
+Install Ceph packages on the Ceph client by running the command below. Run Ceph deployment from the ceph user configuration directory.
+su - cephadmin
+cd cluster/
+ceph-deploy install rgwceph-VirtualBox
+(must be in the cluster director, or it will fail)
+
+Copy Ceph configuration and keys to Ceph client.
+ceph-deploy admin ceph-client
 
 
 
