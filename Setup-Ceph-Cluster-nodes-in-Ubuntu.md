@@ -60,7 +60,7 @@ passwd cephadmin
 echo "cephadmin ALL=(ALL:ALL) NOPASSWD:ALL" >> /etc/sudoers.d/cephadmin
 chmod 0440 /etc/sudoers.d/cephadmin
 
-Setup Password-less SSH login
+#Setup Password-less SSH login
 
 To be able to seamlessly run the ceph configurations on the ceph nodes using the ceph-deploy utility, you need to setup password-less ssh login from the ceph admin node.
 
@@ -109,10 +109,9 @@ Host ceph-osd03
 
 After that, copy SSH keys.
 for i in ceph-osd01 ceph-osd02 ceph-osd03; do ssh-copy-id $i; done
-
 Enter password at each prompt to copy generated SSH keys for password-less authentication from Ceph admin to the Ceph nodes.
 
-Or manually do the 'ssh-copy-id cephadmin@ceph-osdk01' and other two machines.
+Or manually do the 'ssh-copy-id cephadmin@ceph-osdk01' and other two machines. (must be in the cephadmin account!)
 
 Setup Ceph Storage Cluster on Ubuntu 18.04
 Install ceph-deploy Utility on Ceph Admin Node
