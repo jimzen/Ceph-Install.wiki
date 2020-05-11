@@ -40,4 +40,28 @@ Copy Ceph configuration and keys to Ceph client.
 ceph-deploy admin ceph-client
 
 
+# Create a Gateway Instance
+From the working directory of your administration server, create an instance of the Ceph Object Gateway on the Ceph Object Gateway. For example:
+ceph-deploy rgw create <gateway-node1>
+
+Once the gateway is running, you should be able to access it on port 7480 with an unauthenticated request like this:
+http://client-node:7480
+
+If the gateway instance is working properly, you should receive a response like this:
+
+<?xml version="1.0" encoding="UTF-8"?>
+<ListAllMyBucketsResult xmlns="http://s3.amazonaws.com/doc/2006-03-01/">
+       <Owner>
+               <ID>anonymous</ID>
+               <DisplayName></DisplayName>
+       </Owner>
+       <Buckets>
+       </Buckets>
+</ListAllMyBucketsResult>
+
+If at any point you run into trouble and you want to start over, execute the following to purge the configuration:
+
+ceph-deploy purge <gateway-node1> [<gateway-node2>]
+ceph-deploy purgedata <gateway-node1> [<gateway-node2>]
+
 
