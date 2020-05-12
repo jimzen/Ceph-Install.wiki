@@ -88,28 +88,26 @@ You need to write and run a Python test script for verifying S3 access. The S3 a
 Execute the following steps:
 
     You will need to install the python-boto package:
-
     sudo yum install python-boto
 
     Create the Python script:
-
     vi s3test.py
 
 Add the following contents to the file:
-  import boto.s3.connection
+    import boto.s3.connection
 
-access_key = 'I0PJDPCIYZ665MW88W9R'
-secret_key = 'dxaXZ8U90SXydYzyS5ivamEP20hkLSUViiaR+ZDA'
-conn = boto.connect_s3(
+    access_key = 'I0PJDPCIYZ665MW88W9R'
+    secret_key = 'dxaXZ8U90SXydYzyS5ivamEP20hkLSUViiaR+ZDA'
+    conn = boto.connect_s3(
         aws_access_key_id=access_key,
         aws_secret_access_key=secret_key,
         host='{hostname}', port={port},
         is_secure=False, calling_format=boto.s3.connection.OrdinaryCallingFormat(),
        )
 
-bucket = conn.create_bucket('my-new-bucket')
-for bucket in conn.get_all_buckets():
-    print "{name} {created}".format(
+    bucket = conn.create_bucket('my-new-bucket')
+    for bucket in conn.get_all_buckets():
+       print "{name} {created}".format(
         name=bucket.name,
         created=bucket.creation_date,
     )
