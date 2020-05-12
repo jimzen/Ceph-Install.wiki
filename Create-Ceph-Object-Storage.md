@@ -65,3 +65,60 @@ ceph-deploy purge <gateway-node1> [<gateway-node2>]
 ceph-deploy purgedata <gateway-node1> [<gateway-node2>]
 
 
+
+
+#Using the Gateway
+To use the REST interfaces, first create an initial Ceph Object Gateway user for the S3 interface. Then, create a subuser for the Swift interface. You then need to verify if the created users are able to access the gateway.
+
+Create a RADOSGW User for S3 Access
+
+A radosgw user needs to be created and granted access. The command man radosgw-admin will provide information on additional command options.
+
+To create the user, execute the following on the gateway host:
+sudo radosgw-admin user create --uid="testuser" --di
+
+Note
+The values of keys->access_key and keys->secret_key are needed for access validation. 
+
+Access Verification
+Test S3 Access
+
+You need to write and run a Python test script for verifying S3 access. The S3 access test script will connect to the radosgw, create a new bucket and list all buckets. The values for aws_access_key_id and aws_secret_access_key are taken from the values of access_key and secret_key returned by the radosgw-admin command.
+
+Execute the following steps:
+
+    You will need to install the python-boto package:
+
+    sudo yum install python-boto
+
+    Create the Python script:
+
+    vi s3test.py
+
+Add the following contents to the file:
+  import boto.s3.connection
+
+access_key = 'I0PJDPCIYZ665MW88W9R'
+secret_key = 'dxaXZ8U90SXydYzyS5ivamEP20hkLSUViiaR+ZDA'
+conn = boto.connect_s3(
+        aws_access_key_id=access_key,
+        aws_secret_access_key=secret_key,
+        host='{hostname}', port={port},
+        is_secure=False, calling_format=boto.s3.connection.OrdinaryCallingFormat(),
+       )
+
+bucket = conn.create_bucket('my-new-bucket')
+for bucket in conn.get_all_buckets():
+    print "{name} {created}".format(
+        name=bucket.name,
+        created=bucket.creation_date,
+    )
+
+Replace {hostname} with the hostname of the host where you have configured the gateway service i.e., the gateway host. Replace {port} with the port number you are using with Civetweb.
+
+Run the script:
+python s3test.py
+
+The output will be something like the following:
+my-new-bucket 2015-02-16T17:09:10.000Z
+
