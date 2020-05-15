@@ -1,4 +1,4 @@
-This the is the step after the ceph cluster.
+This the is the step after the ceph cluster.(OSD1, OSD2, OSD3 and ADMIN nodes are running and up)
 
  Ceph Object Gateway is an object storage interface built on top of librgw to provide applications with a RESTful gateway to Ceph clusters. It supports two interfaces:
 
