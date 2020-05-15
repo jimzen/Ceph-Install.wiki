@@ -12,7 +12,6 @@ The Object Gateway daemon uses an embedded HTTP server (CivetWeb) for interactin
 
 apt install openssh-server
 systemctl enable --now sshd
-
 apt install python-minimal
 
 On all the ceph nodes, create the ceph user with passwordless sudo required for installing ceph packages and configurations as shown below. Do not use the username ceph as it is reserved.
@@ -31,18 +30,18 @@ Enter password at each prompt to copy generated SSH keys for password-less authe
 #Deploy Ceph RGW
 (on Admin server)
 Install Ceph packages on the Ceph client by running the command below. Run Ceph deployment from the ceph user configuration directory.
-su - cephadmin
-cd cluster/
-ceph-deploy install rgwceph-VirtualBox
+    su - cephadmin
+    cd cluster/
+    ceph-deploy install rgwceph-VirtualBox
 (must be in the cluster director, or it will fail)
 
 Copy Ceph configuration and keys to Ceph client.
-ceph-deploy admin ceph-client
+    ceph-deploy admin ceph-client
 
 
 # Create a Gateway Instance
 From the working directory of your administration server, create an instance of the Ceph Object Gateway on the Ceph Object Gateway. For example:
-ceph-deploy rgw create <gateway-node1>
+   ceph-deploy rgw create rgwceph-VirtualBox
 
 Once the gateway is running, you should be able to access it on port 7480 with an unauthenticated request like this:
 http://client-node:7480
