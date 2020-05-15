@@ -423,3 +423,20 @@ There you go. Your Ceph storage cluster is now ready to provide, Object Storage,
 Install and Configure Ceph Block Device on Ubuntu 18.04
 
 That marks the end of your guide on how to install and setup three node Ceph Storage Cluster on Ubuntu 18.04.
+
+
+============== 
+* Reinstall
+If there is error preventing from recover, it will need to reinstall the monitor node. In the case, can be osd1.
+try: ceph-deploy purge osd1-virtualBox
+ceph-deploy purgedata osd1-virtualBox  (<<<<<----- Super important)
+then do:
+ceph-deploy new osd1-VirtualBox
+ceph-deploy install osd1-VirtualBox
+ceph-deploy mon create-initial (<this must success before moving on)
+ceph-deploy admin ... (this just copy the credentials over to nodes)
+ceph-deploy mgr create osd1-VirtualBox
+...
+
+for the disk:
+just do ceph-deploy purge, ceph-deploy purgedata, ceph-deploy prepare, ceph-deploy activate.
