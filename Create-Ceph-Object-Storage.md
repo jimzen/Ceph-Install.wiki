@@ -72,7 +72,8 @@ Create a RADOSGW User for S3 Access
 
 A radosgw user needs to be created and granted access. The command man radosgw-admin will provide information on additional command options.
 
-To create the user, execute the following on the gateway host:
+To create the user, execute the following on the gateway host
+
      sudo radosgw-admin user create --uid="testuser" --display-name="First User"
 
 Note
