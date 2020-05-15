@@ -39,10 +39,11 @@ Copy Ceph configuration and keys to Ceph client.
 
 # Create a Gateway Instance
 From the working directory of your administration server, create an instance of the Ceph Object Gateway on the Ceph Object Gateway. For example:
-    ceph-deploy rgw create rgwceph-VirtualBox
 
-Once the gateway is running, you should be able to access it on port 7480 with an unauthenticated request like this:
-http://client-node:7480
+     ceph-deploy rgw create rgwceph-VirtualBox
+
+Once the gateway is running, on the rgw gateway, you should be able to access it on port 7480 with an unauthenticated request like this:
+http://localhost:7480
 
 If the gateway instance is working properly, you should receive a response like this:
 
