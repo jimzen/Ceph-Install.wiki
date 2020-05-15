@@ -245,13 +245,12 @@ cephadmin@admin:~/ceph$ ceph-deploy osd prepare ceph-osd01:/var/lib/ceph/osd cep
 activate Object Storage Daemon
 cephadmin@admin:~/ceph$ ceph-deploy osd activate ceph-osd01:/var/lib/ceph/osd ceph-osd02:/var/lib/ceph/osd ceph-osd03:/var/lib/ceph/osd
 
-( this doesnt work for the Luminous release
+( 
+ this doesn't be required for the Luminous release
 In our setup, we have unallocated logical volume of 4 GB on each OSD node to be used as a backstore for OSD daemons.
 
 To attach the logical volumes to the OSD node, run the command below. Replace vg01/lv01 with Volume group and logical volume accordingly.
-
 ceph-deploy osd create --data vg01/lv01 ceph-osd01
-
 ...
 [ceph-osd01][WARNIN] --> ceph-volume lvm activate successful for osd ID: 0
 [ceph-osd01][WARNIN] --> ceph-volume lvm create successful for: vg01/lv01
@@ -261,9 +260,7 @@ ceph-deploy osd create --data vg01/lv01 ceph-osd01
 [ceph_deploy.osd][DEBUG ] Host ceph-osd01 is now ready for osd use.
 
 Repeat the same for the other OSD nodes.
-
 ceph-deploy osd create --data vg01/lv01 ceph-osd02
-
 ceph-deploy osd create --data vg01/lv01 ceph-osd03
 )
 
