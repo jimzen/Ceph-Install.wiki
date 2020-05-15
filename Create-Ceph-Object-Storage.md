@@ -119,3 +119,4 @@ python s3test.py
 The output will be something like the following:
 my-new-bucket 2015-02-16T17:09:10.000Z
 
+https://docs.ceph.com/docs/mimic/install/install-ceph-gateway/
