@@ -1,5 +1,7 @@
 ![Ceph Cluster Demo](https://kifarunix.com/wp-content/uploads/2020/03/ceph-deployment-architecture-1.png?ezimgfmt=rs:484x219/rscb2/ng:webp/ngcb2)
 
+(refer to https://computingforgeeks.com/how-to-deploy-ceph-storage-cluster-on-ubuntu-18-04-lts/)
+
 Welcome to the Ceph-Install wiki!
 
 (This is before setup block storage or CephFS, or Storage Object)
