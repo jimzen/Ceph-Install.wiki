@@ -216,4 +216,15 @@ That marks the end of our guide on how to install and Configure Ceph Block Devic
 https://kifarunix.com/install-and-configure-ceph-block-device-on-ubuntu-18-04/
 
 
+* To test the performance of the storage, the fio (apt-get install fio) is used. Here is one example:
+ fio --filename=/media/ceph/fio.test --direct=1 --rw=randwrite --ioengine=libaio --bs=4k --iodepth=128 --numjobs=1 --name=rand-w --runtime=150s --size=2G
+
+To test the network performance, iperf is used in server and client:
+   client side:
+TCP: iperf -c 48.14.xxx.xxx -u
+USD iperf -c 48.14.xxx.xxx
+   68  iperf -c 128.14.139.182 -u -b 1000m
+
+
+
 
